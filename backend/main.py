@@ -2,12 +2,11 @@ from flask import Flask, request, jsonify
 from flask_migrate import Migrate
 from flask_cors import CORS
 
-from config import Config
+from config import Configuration
 from models import db, User, TrainingPlan
 
 app = Flask(__name__)
-app.config.from_object(Config)
-
+app.config.from_object(Configuration)
 db.init_app(app)
 migrate = Migrate(app, db)
 
@@ -21,7 +20,7 @@ def home():
 def create_user():
     data = request.json
 
-    user = User(email=data["email"])
+    user = User(email=data["email"], user_data=data["user_data"])
     db.session.add(user)
     db.session.commit()
 
@@ -41,35 +40,7 @@ def create_plan():
 
     return jsonify({"plan_id": plan.id})
 
-@app.route("/plans/<int:user_id>", methods=["GET"])
-def get_active_plan(user_id):
-    plan = TrainingPlan.query.filter_by(
-        user_id=user_id,
-        is_active=True
-    ).first()
 
-    if not plan:
-        return jsonify({"error": "No active plan"}), 404
-
-    return jsonify({
-        "plan_id": plan.id,
-        "plan": plan.plan_json
-    })
-
-@app.route("/plans/<int:plan_id>", methods=["PUT"])
-def update_plan(plan_id):
-    data = request.json
-
-    plan = TrainingPlan.query.get(plan_id)
-
-    if not plan:
-        return jsonify({"error": "Plan not found"}), 404
-
-    plan.plan_json = data["plan_json"]
-
-    db.session.commit()
-
-    return jsonify({"message": "updated"})
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=5000, debug=True)

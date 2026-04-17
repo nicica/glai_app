@@ -1,8 +1,11 @@
 import os
 
-class Config:
-    SQLALCHEMY_DATABASE_URI = os.getenv(
-        "DATABASE_URL",
-        "sqlite:///app.db"
-    )
-    SQLALCHEMY_TRACK_MODIFICATIONS = False
+
+DATABASE_URL = "database" if ( "PRODUCTION" in os.environ ) else "127.0.0.1"
+DATABASE_USERNAME = "root"      
+DATABASE_PASSWORD = "root"      
+DATABASE_NAME     = "gldb"     
+
+class Configuration:
+    # SQLALCHEMY_DATABASE_URI   = "sqlite:///database.db" 
+    SQLALCHEMY_DATABASE_URI   = f"mysql+pymysql://{DATABASE_USERNAME}:{DATABASE_PASSWORD}@{DATABASE_URL}/{DATABASE_NAME}" 

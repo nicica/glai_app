@@ -20,6 +20,7 @@ export type Workout = {
 
 export type UserProfile = {
   name: string;
+  email: string;
   dateOfBirth?: string;
   fitnessLevel: string;
   goal: string;
