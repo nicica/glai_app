@@ -19,11 +19,7 @@ class TrainingPlan(db.Model):
 
     id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
-
     plan_json = db.Column(db.JSON, nullable=False)
-
     is_active = db.Column(db.Boolean, default=True)
-
-    valid_from = db.Column(db.DateTime, default=timezone.utc)
-    valid_to = db.Column(db.DateTime, default =lambda: datetime.now(timezone.utc) + timedelta(days=365))
-
+    valid_from = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
+    valid_to = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc) + timedelta(days=365))

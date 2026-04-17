@@ -1,5 +1,4 @@
 import type { UserProfile, Workout } from '@/lib/types';
-import { generateTrainingPlan } from '@/lib/trainingData';
 
 type StoreState = {
   hasCompletedOnboarding: boolean;
@@ -21,23 +20,26 @@ export function getUserProfile(): UserProfile | null {
   return state.profile;
 }
 
-export function saveUserProfile(profile: UserProfile): void {
+export function saveUserProfile(profile: UserProfile, trainingPlan: Workout[] = []): void {
   state.profile = profile;
   state.hasCompletedOnboarding = true;
-  state.trainingPlan = generateTrainingPlan(profile);
+  state.trainingPlan = trainingPlan;
 }
 
-export function getTrainingPlan(profile?: UserProfile | null): Workout[] {
-  if (state.trainingPlan.length > 0) return state.trainingPlan;
-  if (profile) {
-    state.trainingPlan = generateTrainingPlan(profile);
-    return state.trainingPlan;
-  }
-  return [];
+export function getTrainingPlan(): Workout[] {
+  return state.trainingPlan;
 }
 
-export function updateWorkoutCompletion(workoutId: string, completed: boolean): Workout[] {
-  state.trainingPlan = state.trainingPlan.map((workout) => workout.id === workoutId ? { ...workout, completed } : workout);
+export function setTrainingPlan(trainingPlan: Workout[]): void {
+  state.trainingPlan = trainingPlan;
+}
+
+export function getWorkoutById(workoutId: string): Workout | undefined {
+  return state.trainingPlan.find((workout) => workout.id === workoutId);
+}
+
+export function updateWorkoutCompletion(workoutId: string, done: boolean): Workout[] {
+  state.trainingPlan = state.trainingPlan.map((workout) => workout.id === workoutId ? { ...workout, done } : workout);
   return state.trainingPlan;
 }
 

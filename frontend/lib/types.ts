@@ -8,17 +8,19 @@ export type Workout = {
   id: string;
   date: string;
   title: string;
+  exercises: string[];
+  done: boolean;
   type: string;
-  duration: string;
   intensity: string;
+  duration: string;
   description: string;
   coachNote: string;
   aiSummary: string;
-  completed: boolean;
   plan: TrainingPhase[];
 };
 
 export type UserProfile = {
+  userId?: number;
   name: string;
   email: string;
   dateOfBirth?: string;
